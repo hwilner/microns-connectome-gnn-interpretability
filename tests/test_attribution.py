@@ -387,6 +387,34 @@ class TestGnnExplainerEdgeMask:
         assert np.all(np.isfinite(result.loss_history))
         assert result.loss_history[-1] < result.loss_history[0]
 
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            {"init_logit": 40.0},
+            {"init_logit": -800.0},
+            {"init_scale": 1e6, "seed": 3},
+        ],
+    )
+    def test_saturated_initial_mask_keeps_loss_history_finite(
+        self, planted_graph, kwargs
+    ):
+        """A saturated initial mask must not put NaN in the loss history.
+
+        A large ``init_logit`` or ``init_scale`` drives the initial mask
+        to 0 or 1, where the entropy term of the objective evaluates
+        ``0 * log(0)``.  The backend promises that the entropy term can
+        never produce NaN, so the recorded trajectory must stay finite
+        and the returned mask must stay strictly inside (0, 1).
+        """
+        model, x, edge_index, w, _ = planted_graph
+        result = gnn_explainer_edge_mask(
+            model, x, edge_index, w, steps=5, **kwargs
+        )
+        assert np.all(np.isfinite(result.loss_history))
+        assert np.all(np.isfinite(result.edge_mask))
+        assert np.all(result.edge_mask > 0.0)
+        assert np.all(result.edge_mask < 1.0)
+
 
 class TestAttributionResult:
     """Behavior of the AttributionResult helper itself."""
@@ -587,3 +615,34 @@ class TestEmptyEdgeGraph:
         assert result.edge_mask.shape == (0,)
         assert result.loss_history.shape == (3,)
         assert np.all(np.isfinite(result.loss_history))
+
+
+class TestMaskEntropy:
+    """The soft-mask entropy term of the explainer objective."""
+
+    def test_entropy_is_zero_at_both_saturated_limits(self):
+        """Mask values of 0 and 1 have zero entropy, not NaN.
+
+        The helper is private to the module, so it is imported here
+        rather than through the package's public surface.
+        """
+        from src.attribution import _mask_entropy
+
+        assert _mask_entropy(np.zeros(4)) == 0.0
+        assert _mask_entropy(np.ones(4)) == 0.0
+
+    def test_entropy_matches_the_closed_form(self):
+        """The helper agrees with the analytic entropy of each entry."""
+        from src.attribution import _mask_entropy
+
+        mask = np.array([0.25, 0.5, 0.75])
+        expected = -float(
+            np.sum(mask * np.log(mask) + (1.0 - mask) * np.log1p(-mask))
+        )
+        assert _mask_entropy(mask) == pytest.approx(expected)
+
+    def test_entropy_of_an_empty_mask_is_zero(self):
+        """An edge-free graph contributes no entropy."""
+        from src.attribution import _mask_entropy
+
+        assert _mask_entropy(np.zeros(0)) == 0.0

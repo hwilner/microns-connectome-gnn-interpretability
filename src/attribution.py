@@ -43,6 +43,13 @@ __all__ = [
 # Valid values for the ``attribute`` argument of ``integrated_gradients``.
 _VALID_TARGETS = frozenset({"edges", "nodes"})
 
+# Mask logits are clipped to this range so that the sigmoid stays
+# strictly inside the open interval (0, 1) in float64: sigmoid(-30) is
+# about 9.4e-14 and sigmoid(30) is about 1 - 9.4e-14.  The range is
+# applied to the initial logits as well as to the optimized ones, so a
+# saturated initial mask never reaches the entropy term.
+_LOGIT_LIMIT = 30.0
+
 
 class DifferentiableGraphModel(abc.ABC):
     """Minimal interface a graph model must implement to be attributable.
@@ -329,6 +336,40 @@ def _sigmoid(z: np.ndarray) -> np.ndarray:
     return out
 
 
+def _clip_logits(logits: np.ndarray) -> np.ndarray:
+    """Clip mask logits to the range that keeps the mask inside (0, 1).
+
+    Args:
+        logits: Array of mask logits.
+
+    Returns:
+        A new array with the logits clipped to
+        ``[-_LOGIT_LIMIT, _LOGIT_LIMIT]``.
+    """
+    return np.clip(logits, -_LOGIT_LIMIT, _LOGIT_LIMIT)
+
+
+def _mask_entropy(mask: np.ndarray) -> float:
+    """Compute the summed binary entropy of a soft edge mask.
+
+    The entropy of a mask entry ``s`` is
+    ``-(s log s + (1 - s) log(1 - s))``.  At the limits ``s = 0`` and
+    ``s = 1`` the corresponding term is ``0 * log(0)``, which is NaN in
+    IEEE arithmetic, so the two terms are selected separately and the
+    impossible branch contributes its correct limit of zero.
+
+    Args:
+        mask: Array of mask values in ``[0, 1]``.
+
+    Returns:
+        The summed entropy over all mask entries.
+    """
+    with np.errstate(divide="ignore", invalid="ignore"):
+        kept = np.where(mask > 0.0, mask * np.log(mask), 0.0)
+        dropped = np.where(mask < 1.0, (1.0 - mask) * np.log1p(-mask), 0.0)
+    return -float(np.sum(kept + dropped))
+
+
 def _require_positive_int(value: int, *, name: str) -> int:
     """Validate a positive integer hyperparameter.
 
@@ -568,6 +609,11 @@ def gnn_explainer_edge_mask(
         rng = np.random.default_rng(seed)
         logits = logits + rng.uniform(-init_scale, init_scale, size=n_edges)
 
+    # Clip the initial logits as well: without it a saturated initial
+    # mask (an ``init_logit`` far from zero, or a large ``init_scale``)
+    # would make the entropy term evaluate 0 * log(0) and put a NaN into
+    # the recorded loss history on the very first step.
+    logits = _clip_logits(logits)
     loss_history = np.empty(steps, dtype=np.float64)
     for step in range(steps):
         mask = _sigmoid(logits)
@@ -587,13 +633,11 @@ def gnn_explainer_edge_mask(
         )
 
         # Total loss, recorded for auditability of the trajectory.
-        entropy = -np.sum(
-            mask * np.log(mask) + (1.0 - mask) * np.log1p(-mask)
-        )
+        entropy = _mask_entropy(mask)
         loss_history[step] = (
             -output
             + sparsity_weight * float(np.sum(mask))
-            + entropy_weight * float(entropy)
+            + entropy_weight * entropy
         )
 
         # Chain rule through w_e * sigmoid(m_e): the model-side factor
@@ -608,7 +652,7 @@ def gnn_explainer_edge_mask(
         logits = logits - learning_rate * grad_logits
         # Keep logits in a range where sigmoid stays strictly inside
         # (0, 1) in float64, so the entropy term can never produce NaN.
-        logits = np.clip(logits, -30.0, 30.0)
+        logits = _clip_logits(logits)
 
     return ExplainerResult(
         edge_mask=_sigmoid(logits),
