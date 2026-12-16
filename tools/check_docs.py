@@ -101,13 +101,36 @@ def _tracked_files() -> List[str]:
             stderr=subprocess.PIPE,
             universal_newlines=True,
         )
-    except OSError as error:
-        raise CheckFailure("git is not available: {}".format(error))
-    if completed.returncode != 0:
-        raise CheckFailure(
-            "git ls-files failed: {}".format(completed.stderr.strip())
-        )
-    return [line for line in completed.stdout.splitlines() if line.strip()]
+    except OSError:
+        completed = None
+    if completed is not None and completed.returncode == 0:
+        return [
+            line for line in completed.stdout.splitlines() if line.strip()
+        ]
+    # git is unavailable, which happens when the repository is checked
+    # out as a plain tree; the working tree is then the file list.
+    return _walk_tree()
+
+
+def _walk_tree() -> List[str]:
+    """List the files of the working tree.
+
+    Returns:
+        The paths of the files, relative to the repository root.
+    """
+    paths: List[str] = []
+    for directory, subdirectories, names in os.walk(ROOT):
+        subdirectories[:] = [
+            name
+            for name in subdirectories
+            if name not in (".git", "__pycache__", ".pytest_cache")
+        ]
+        for name in names:
+            if name.endswith(".pyc"):
+                continue
+            absolute = os.path.join(directory, name)
+            paths.append(os.path.relpath(absolute, ROOT))
+    return sorted(paths)
 
 
 def _mermaid_titles(text: str) -> List[str]:

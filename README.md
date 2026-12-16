@@ -23,7 +23,7 @@ The companion benchmark showed how far connectome wiring alone goes in predictin
 - **Pre-registration before inspection**: the attribution aggregation rule (issue #6) and the motif ablation order (issue #7) are still open, and no pre-registration note is committed in `docs/` yet. No empirical result has been inspected, and the ranked motif tables (#19) and the agreement report (#16) must reference those notes once they land.
 - **Wiring-rule comparison**: published rules are to be operationalized with full citations as encoded comparators (#8) before agreement is computed (#10) and reported (#16); issue #8 is still open.
 - **Ablation/sufficiency**: top-attributed motif classes are to be masked in the pre-registered order and accuracy re-scored (#13), and sufficiency curves are to add classes back with bootstrap/seed-replicate uncertainty (#15); both issues are still open. Within-model causality only.
-- **Testing**: the full suite is data-free — a synthetic 14-node graph with a planted 3-edge predictive motif (gate 4.0 vs background ≤ 0.09) must be recovered by both backends, plus determinism, completeness, input-validation, contract-enforcement, and degenerate-graph tests. Run with `python -m pytest -q` (38 tests, < 1 s, NumPy only).
+- **Testing**: the full suite is data-free — a synthetic 14-node graph with a planted 3-edge predictive motif (gate 4.0 vs background ≤ 0.09) must be recovered by both backends, plus determinism, completeness, input-validation, contract-enforcement, and degenerate-graph tests, plus tests that prove the repository's own checks can fail. Run with `python -m pytest -q` (50 tests, a few seconds, NumPy only).
 
 ## Results
 
@@ -46,13 +46,17 @@ The pre-registered results package lives in [docs/RESULTS.md](docs/RESULTS.md): 
 | Path | Contents |
 |---|---|
 | `src/` | Attribution backends (`attribution.py`); ablation, sufficiency, wiring-rule, table, and figure modules added by their own planned subtasks. |
-| `tests/` | Synthetic planted-motif tests (data-free, deterministic). |
+| `tests/` | Synthetic planted-motif tests (data-free, deterministic) and tests of the repository's own checks. |
 | `docs/` | [Pre-registered results package](docs/RESULTS.md), the rendered [concept figure](docs/figures/01-concept-schematic.svg) with its [Mermaid source](docs/figures/concept_figure.md), and the [data-collection schematic](docs/figures/02-data-collection.png). |
+| `tools/` | Repository checks and the figure renderer (standard library only). |
 
 ## Use and validation
 
 ```bash
-python -m pytest -q
+python -m pytest -q                     # the synthetic test suite
+python tools/check_docs.py              # documents, figures and pre-registration agree
+python tools/check_test_count.py        # the quoted test count matches the suite
+python tools/make_concept_figure.py --check   # the figure matches its source
 ```
 
 ## Keywords
