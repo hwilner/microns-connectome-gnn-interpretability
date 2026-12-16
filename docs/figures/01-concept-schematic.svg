@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-label="Concept figure: a trained connectome GNN is opened by integrated gradients and a GNNExplainer-style edge mask; the ranked wiring motifs they produce are tested by ablation and compared with published wiring rules.">
+<rect width="1200" height="860" fill="#ffffff"/>
+<rect x="40" y="30" width="250" height="170" rx="14" fill="#e8eef6" stroke="#3f4750" stroke-width="2"/>
+<text x="165" y="60" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">Connectome graph</text>
+<text x="165" y="82" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">nodes and synapses</text>
+<rect x="380" y="30" width="320" height="170" rx="14" fill="#3a3f46" stroke="#3f4750" stroke-width="2"/>
+<text x="540" y="60" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle" class="box-title">Trained GNN (black box)</text>
+<text x="540" y="82" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#cfd6dd" font-weight="normal" text-anchor="middle" class="box-note">tuning prediction</text>
+<rect x="790" y="30" width="250" height="170" rx="14" fill="#e8eef6" stroke="#3f4750" stroke-width="2"/>
+<text x="915" y="60" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">Tuning prediction</text>
+<text x="915" y="82" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">per-neuron tuning</text>
+<rect x="60" y="290" width="320" height="170" rx="14" fill="#e8eef6" stroke="#3f4750" stroke-width="2"/>
+<text x="220" y="320" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">Integrated gradients</text>
+<text x="220" y="342" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">sensitivity per edge</text>
+<rect x="500" y="290" width="320" height="170" rx="14" fill="#e8eef6" stroke="#3f4750" stroke-width="2"/>
+<text x="660" y="320" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">GNNExplainer</text>
+<text x="660" y="342" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">mask per edge</text>
+<rect x="60" y="560" width="280" height="170" rx="14" fill="#c9d6c4" stroke="#3f4750" stroke-width="2"/>
+<text x="200" y="590" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">Ranked wiring motifs</text>
+<text x="200" y="612" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">reciprocal pairs, triplets</text>
+<rect x="400" y="560" width="260" height="170" rx="14" fill="#e8d9bd" stroke="#3f4750" stroke-width="2"/>
+<text x="530" y="590" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">Ablation test</text>
+<text x="530" y="612" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">does accuracy drop?</text>
+<rect x="720" y="560" width="320" height="170" rx="14" fill="#d6dbe4" stroke="#3f4750" stroke-width="2"/>
+<text x="880" y="590" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#22282f" font-weight="bold" text-anchor="middle" class="box-title">Known wiring rules</text>
+<text x="880" y="612" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">like-to-like, E/I balance</text>
+<line x1="123" y1="113" x2="168" y2="100" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="168" y1="100" x2="207" y2="132" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="123" y1="113" x2="162" y2="137" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="162" y1="137" x2="207" y2="132" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="123" y1="113" x2="141" y2="161" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="141" y1="161" x2="162" y2="137" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="207" y1="132" x2="197" y2="175" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="141" y1="161" x2="197" y2="175" stroke="#3f4750" stroke-width="1.6"/>
+<circle cx="123" cy="113" r="8.5" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.6"/>
+<circle cx="168" cy="100" r="8.5" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.6"/>
+<circle cx="207" cy="132" r="8.5" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.6"/>
+<circle cx="141" cy="161" r="8.5" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.6"/>
+<circle cx="197" cy="175" r="8.5" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.6"/>
+<circle cx="162" cy="137" r="8.5" fill="#b8893c" stroke="#3f4750" stroke-width="1.6"/>
+<line x1="462" y1="107" x2="540" y2="97" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="107" x2="540" y2="127" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="107" x2="540" y2="157" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="107" x2="540" y2="187" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="141" x2="540" y2="97" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="141" x2="540" y2="127" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="141" x2="540" y2="157" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="141" x2="540" y2="187" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="175" x2="540" y2="97" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="175" x2="540" y2="127" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="175" x2="540" y2="157" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="462" y1="175" x2="540" y2="187" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="117" x2="462" y2="107" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="117" x2="462" y2="141" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="117" x2="462" y2="175" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="147" x2="462" y2="107" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="147" x2="462" y2="141" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="147" x2="462" y2="175" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="177" x2="462" y2="107" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="177" x2="462" y2="141" stroke="#8a929c" stroke-width="0.9"/>
+<line x1="618" y1="177" x2="462" y2="175" stroke="#8a929c" stroke-width="0.9"/>
+<circle cx="462" cy="107" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="462" cy="141" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="462" cy="175" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="540" cy="97" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="540" cy="127" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="540" cy="157" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="540" cy="187" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="618" cy="117" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="618" cy="147" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<circle cx="618" cy="177" r="7" fill="#5a626c" stroke="#cfd6dd" stroke-width="1.4"/>
+<polyline points="840,145 856,118 872,91 888,142 904,115 920,88 936,139 952,112 968,85" fill="none" stroke="#b8893c" stroke-width="2.4"/>
+<line x1="120" y1="360" x2="270" y2="360" stroke="#b8893c" stroke-width="9" stroke-opacity="1.0"/>
+<line x1="120" y1="377" x2="270" y2="377" stroke="#b8893c" stroke-width="7" stroke-opacity="0.65"/>
+<line x1="120" y1="394" x2="270" y2="394" stroke="#b8893c" stroke-width="5" stroke-opacity="0.38"/>
+<line x1="120" y1="411" x2="270" y2="411" stroke="#b8893c" stroke-width="3" stroke-opacity="0.18"/>
+<line x1="560" y1="360" x2="710" y2="360" stroke="#b8893c" stroke-width="9" stroke-opacity="1.0"/>
+<line x1="560" y1="380" x2="710" y2="380" stroke="#b8893c" stroke-width="6" stroke-opacity="0.6"/>
+<line x1="560" y1="400" x2="710" y2="400" stroke="#b8893c" stroke-width="3" stroke-opacity="0.3"/>
+<circle cx="638" cy="380" r="9" fill="#ffffff" stroke="#b8893c" stroke-width="2"/>
+<rect x="90" y="628" width="150" height="12" rx="3" fill="#3f4750" fill-opacity="0.85"/>
+<rect x="90" y="647" width="108" height="12" rx="3" fill="#5b6673" fill-opacity="0.85"/>
+<rect x="90" y="666" width="74" height="12" rx="3" fill="#5b6673" fill-opacity="0.85"/>
+<rect x="90" y="685" width="44" height="12" rx="3" fill="#5b6673" fill-opacity="0.85"/>
+<rect x="455" y="632" width="26" height="46" rx="3" fill="#b8893c" fill-opacity="0.9"/>
+<rect x="491" y="652" width="26" height="26" rx="3" fill="#5b6673" fill-opacity="0.55"/>
+<rect x="527" y="667" width="26" height="11" rx="3" fill="#5b6673" fill-opacity="0.55"/>
+<line x1="449" y1="678" x2="563" y2="678" stroke="#3f4750" stroke-width="1.6"/>
+<polyline points="290,115 380,115" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M380,115 L368,120.04 L368,109.96 Z" fill="#3f4750"/>
+<polyline points="700,115 790,115" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M790,115 L778,120.04 L778,109.96 Z" fill="#3f4750"/>
+<polyline points="480,200 280,290" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M280,290 L288.87,280.48 L293.01,289.67 Z" fill="#3f4750"/>
+<polyline points="600,200 660,290" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M660,290 L649.15,282.81 L657.54,277.22 Z" fill="#3f4750"/>
+<polyline points="220,460 160,560" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M160,560 L161.85,547.12 L170.50,552.30 Z" fill="#3f4750"/>
+<polyline points="660,460 280,560" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M280,560 L290.32,552.07 L292.89,561.82 Z" fill="#3f4750"/>
+<polyline points="340,645 400,645" fill="none" stroke="#3f4750" stroke-width="2.2"/>
+<path d="M400,645 L388,650.04 L388,639.96 Z" fill="#3f4750"/>
+<polyline points="200,730 200,800 880,800 880,730" fill="none" stroke="#3f4750" stroke-width="2.2" stroke-dasharray="7 6"/>
+<path d="M880,730 L885.04,742 L874.96,742 Z" fill="#3f4750"/>
+<text x="540" y="786" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6673" font-weight="normal" text-anchor="middle" class="box-note">compare</text>
+</svg>

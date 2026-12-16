@@ -1,9 +1,13 @@
 # MICrONS Connectome-GNN Interpretability
 
 
-![Concept figure: features learned by a GNN from the connectome are compared against known wiring rules to test whether the model rediscovers biological principles](docs/figures/01-concept-schematic.png)
+![Concept figure: a trained connectome GNN is opened by integrated gradients and a GNNExplainer-style edge mask; the ranked wiring motifs they produce are tested by ablation and compared with published wiring rules](docs/figures/01-concept-schematic.svg)
 
-*Figure 1: Features learned by a GNN from the connectome are compared against known wiring rules to test whether the model rediscovers biological principles. (Editable Mermaid source: [docs/figures/concept_figure.md](docs/figures/concept_figure.md).)*
+*Concept figure. A trained connectome GNN is opened by two attribution backends: integrated gradients (sensitivity per edge) and a GNNExplainer-style edge mask (a mask per edge). The wiring motifs they rank are tested by ablation, and separately compared with published wiring rules. Rendered from committed source by [tools/make_concept_figure.py](tools/make_concept_figure.py); the editable Mermaid source of the same diagram is [docs/figures/concept_figure.md](docs/figures/concept_figure.md).*
+
+![Concept schematic: a wiring graph is decomposed into its motifs and a neighborhood summary, which are compared against known features](docs/figures/02-data-collection.png)
+
+*Concept schematic. The inputs the analysis consumes: a wiring graph is summarized into its motifs and a neighborhood summary, and those summaries are compared against known features. Schematic only — no real connectome data has been analyzed yet.*
 
 ## Introduction
 
@@ -16,9 +20,9 @@ The companion benchmark showed how far connectome wiring alone goes in predictin
 ## Materials and methods
 
 - **Attribution backends** (`src/attribution.py`): integrated gradients with fixed midpoint quadrature (bitwise deterministic, no randomness) and a GNNExplainer-style soft edge mask trained by gradient descent on a sparsity- and entropy-regularized objective (deterministic given seed). Both wrap a minimal `DifferentiableGraphModel` interface (`predict` scalar forward + `gradients`), so the companion benchmark artifacts are adapted without framework lock-in.
-- **Pre-registration before inspection**: the attribution aggregation rule (issue #6) and the motif ablation order (issue #7) are committed to `docs/` before any empirical results are inspected; ranked motif tables (#19) and the agreement report (#16) reference them.
-- **Wiring-rule comparison**: published rules are operationalized with full citations as encoded comparators (#8) before agreement is computed (#10) and reported (#16).
-- **Ablation/sufficiency**: top-attributed motif classes are masked in the pre-registered order and accuracy re-scored (#13); sufficiency curves add classes back with bootstrap/seed-replicate uncertainty (#15). Within-model causality only.
+- **Pre-registration before inspection**: the attribution aggregation rule (issue #6) and the motif ablation order (issue #7) are still open, and no pre-registration note is committed in `docs/` yet. No empirical result has been inspected, and the ranked motif tables (#19) and the agreement report (#16) must reference those notes once they land.
+- **Wiring-rule comparison**: published rules are to be operationalized with full citations as encoded comparators (#8) before agreement is computed (#10) and reported (#16); issue #8 is still open.
+- **Ablation/sufficiency**: top-attributed motif classes are to be masked in the pre-registered order and accuracy re-scored (#13), and sufficiency curves are to add classes back with bootstrap/seed-replicate uncertainty (#15); both issues are still open. Within-model causality only.
 - **Testing**: the full suite is data-free — a synthetic 14-node graph with a planted 3-edge predictive motif (gate 4.0 vs background ≤ 0.09) must be recovered by both backends, plus determinism, completeness, input-validation, contract-enforcement, and degenerate-graph tests. Run with `python -m pytest -q` (38 tests, < 1 s, NumPy only).
 
 ## Results
@@ -43,7 +47,7 @@ The pre-registered results package lives in [docs/RESULTS.md](docs/RESULTS.md): 
 |---|---|
 | `src/` | Attribution backends (`attribution.py`); ablation, sufficiency, wiring-rule, table, and figure modules added by their own planned subtasks. |
 | `tests/` | Synthetic planted-motif tests (data-free, deterministic). |
-| `docs/` | [Pre-registered results package](docs/RESULTS.md), [concept figure source](docs/figures/concept_figure.md), and figures. |
+| `docs/` | [Pre-registered results package](docs/RESULTS.md), the rendered [concept figure](docs/figures/01-concept-schematic.svg) with its [Mermaid source](docs/figures/concept_figure.md), and the [data-collection schematic](docs/figures/02-data-collection.png). |
 
 ## Use and validation
 
