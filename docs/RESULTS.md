@@ -116,3 +116,15 @@ environment/data — the companion benchmark's release-harness artifacts, issue 
 | Explainer seed robustness | different inits, same top edges | seeds 1 vs 2: same planted top-3 | PASS |
 | Input/contract validation | malformed graphs, gradients, outputs rejected | all rejection tests pass | PASS |
 | Empty-edge graph | no crash, correct shapes | shapes (0,) / (steps,) preserved | PASS |
+
+**Table 6 (continued). Software-verification record (2026-12-16, `main` @ `c426ab0`).** Verification of the repository's own software after the daily code sweep of 2026-12-16: the attribution backends keep the contracts their docstrings state, the concept figure is rendered from committed source, and the documents, the figures and the pre-registration agree. Environment: Python 3.11.2, CPU, numpy 2.4.6, pytest 9.2.0; a fresh clone of `main` @ `c426ab0` and GitHub Actions run `49739214480` (7 jobs) agree. **This record covers software verification only.** It fills no pre-registered cell: Tables 1–5 and the planned Figures 1–2 stay pending, and it establishes no attribution result, because the attribution chain is still gated on the companion benchmark's release-harness artifacts (issue #3).
+
+| Check | Expected | Observed | Outcome |
+|---|---|---|---|
+| Test suite (`python -m pytest -q`) | all pass | 50/50 pass in 2.4 s in a fresh clone of `main` @ `c426ab0` (38 before the sweep) | PASS |
+| Explainer loss history at saturated initial logits (`init_logit` 40.0 and −800.0, `init_scale` 1e6) | finite history, mask strictly inside (0, 1) | NaN in `loss_history[0]` before the fix; finite and inside (0, 1) after it | PASS |
+| Regression tests against the pre-fix implementation | fail without the fix | 6 of the 6 new tests fail on the pre-fix code; all 50 pass after it | PASS |
+| Concept figure rendering | committed figure equals a fresh render | `docs/figures/01-concept-schematic.svg` byte-identical to a fresh `tools/make_concept_figure.py` render | PASS |
+| Document and figure consistency (`tools/check_docs.py`) | no findings on the committed tree | 5 deliberate violations (drifted Mermaid title, unreferenced figure, drifted figure, filled pre-registered cell, pre-registered figure number used by a concept caption) each rejected; the clean tree reports agreement | PASS |
+| Quoted test count (`tools/check_test_count.py`) | every live count equals the collected count | 50 collected; the README quotes 50; the dated 2026-10-27 record quotes 38 and is reported as exempt on every run | PASS |
+| Continuous integration on the pushed `main` | every job successful | run `49739214480` on `main` @ `c426ab0`: 6 pytest jobs (Python 3.10, 3.11, 3.12 × NumPy 1.x, 2.x) and the repository-checks job, all successful | PASS |

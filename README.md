@@ -29,6 +29,8 @@ The companion benchmark showed how far connectome wiring alone goes in predictin
 
 The pre-registered results package lives in [docs/RESULTS.md](docs/RESULTS.md): captioned paper-style Tables 1–5 and planned Figures 1–2, each mapped to its authorizing issue. Empirical cells are pending — the attribution chain is gated on the companion benchmark's release-harness artifacts. Completed validation (RESULTS.md Table 6, 2026-10-27, `main` @ `a16ebe2`): **38/38 synthetic tests pass** (Python 3.12.12, CPU, numpy 2.2.5, pytest 9.1.1, 0.65 s); integrated gradients recover the planted motif as top-3 with exact attribution 6.0 per edge (background max 0.043, completeness at rtol 1e-10, bitwise deterministic); the explainer recovers the planted motif with mask ≥ 0.9989 vs background ≤ 0.1344, robust across seeds. Real-data runs: deferred (needs environment/data — companion-benchmark artifacts, issue #3).
 
+Software verification after the daily sweep of 2026-12-16 (RESULTS.md Table 6, 2026-12-16, `main` @ `c426ab0`): **50/50 synthetic tests pass** in a fresh clone of the pushed `main` (Python 3.11.2, CPU, numpy 2.4.6, pytest 9.2.0, 2.4 s); the explainer keeps a finite loss history for saturated initial logits; the concept figure matches a fresh render; the documents, the figures and the pre-registration agree; CI run `49739214480` was green on the pushed `main` (7 jobs). Software verification only: no pre-registered cell was filled and no attribution run was performed.
+
 ## Research plan
 
 | Planned work | Issue | Depends on | Expected outcome |
